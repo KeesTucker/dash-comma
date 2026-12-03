@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.4.0](https://github.com/KeesTucker/dash-comma/compare/v1.3.1...v1.4.0) (2026-12-03)
+
+
+### Features
+
+* d, logo in the kees mark style ([#27](https://github.com/KeesTucker/dash-comma/issues/27)) ([9cdadc9](https://github.com/KeesTucker/dash-comma/commit/9cdadc96e4117bbc83b532980021247b8aab3c94))
+* d, logo in the kees mark style, with high res png icons ([9cdadc9](https://github.com/KeesTucker/dash-comma/commit/9cdadc96e4117bbc83b532980021247b8aab3c94))
+
+
+### Bug Fixes
+
+* **deps:** pin gorilla/websocket to the GO-2026-6278 fix ([#25](https://github.com/KeesTucker/dash-comma/issues/25)) ([00f0120](https://github.com/KeesTucker/dash-comma/commit/00f01202cf655194ebaf675d0e52e0dcda4e46ff))
+* **deps:** update module github.com/klauspost/compress to v1.20.5 ([#23](https://github.com/KeesTucker/dash-comma/issues/23)) ([fe19c19](https://github.com/KeesTucker/dash-comma/commit/fe19c196031a3496b9aa14567318520d4767d725))
+
 ## [1.3.1](https://github.com/KeesTucker/dash-comma/compare/v1.3.0...v1.3.1) (2026-11-20)
 
 

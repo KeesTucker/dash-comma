@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/KeesTucker/dash-comma/compare/v1.4.0...v1.4.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* back off from processes whose GPU fdinfo is refused ([#28](https://github.com/KeesTucker/dash-comma/issues/28)) ([f11fd7b](https://github.com/KeesTucker/dash-comma/commit/f11fd7bd45bae955de18e45b5a7db20a52f376f4))
+
 ## [1.4.0](https://github.com/KeesTucker/dash-comma/compare/v1.3.1...v1.4.0) (2026-12-03)
 
 

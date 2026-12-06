@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
@@ -234,12 +235,21 @@ type drmSampler struct {
 	// their fdinfo. It empties every drmRecheck scans, in case a process
 	// reuses one of those fd numbers for a render node.
 	plain map[int]map[string]bool
-	scans int
+	// deniedAt is the scan each process's fdinfo was refused on. Docker's
+	// AppArmor profile refuses every process outside a container and logs
+	// each refusal, so retrying all of them every scan floods the audit log.
+	deniedAt map[int]int
+	scans    int
 }
 
 // drmRecheck is how many scans the plain fds are trusted for: 30s at the
 // default 1s poll.
 const drmRecheck = 30
+
+// drmDeniedRecheck is how many scans a refused process is skipped for: 10
+// minutes at the default 1s poll. A container's process starts in runc,
+// outside the profile, so a refusal isn't final.
+const drmDeniedRecheck = 600
 
 // drmKey is one client: a DRM file, which a process can share with its
 // children or hold through several fds.
@@ -294,11 +304,22 @@ func (d *drmSampler) scan() map[drmKey]drmClient {
 		d.plain = nil
 	}
 	plain := map[int]map[string]bool{}
+	deniedAt := map[int]int{}
 	out := map[drmKey]drmClient{}
 	withPtrace(func() {
 		for _, pid := range listPIDs(d.root) {
+			lastDenied, wasDenied := d.deniedAt[pid]
+			isWithinDeniedBackoff := wasDenied && d.scans-lastDenied < drmDeniedRecheck
+			if isWithinDeniedBackoff {
+				deniedAt[pid] = lastDenied
+				continue
+			}
 			dir := filepath.Join(d.root, strconv.Itoa(pid), "fdinfo")
 			fds, err := os.ReadDir(dir)
+			if errors.Is(err, fs.ErrPermission) {
+				deniedAt[pid] = d.scans
+				continue
+			}
 			if err != nil {
 				continue
 			}
@@ -329,6 +350,7 @@ func (d *drmSampler) scan() map[drmKey]drmClient {
 		}
 	})
 	d.plain = plain
+	d.deniedAt = deniedAt
 	return out
 }
 

@@ -155,6 +155,35 @@ func TestDRMSampler(t *testing.T) {
 	}
 }
 
+// TestDRMSamplerDeniedBackoff skips a process whose fdinfo was refused until
+// drmDeniedRecheck scans have passed, then reads it again.
+func TestDRMSamplerDeniedBackoff(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root reads fdinfo whatever its mode")
+	}
+	proc := t.TempDir()
+	fixture(t, proc, map[string]string{"400/fdinfo/1": "drm-client-id:\t7\ndrm-pdev:\t0000:00:02.0\n"})
+	fdinfoDir := filepath.Join(proc, "400", "fdinfo")
+	if err := os.Chmod(fdinfoDir, 0); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(fdinfoDir, 0o755) })
+	d := &drmSampler{root: proc, now: time.Now}
+	d.scan()
+
+	if err := os.Chmod(fdinfoDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for i := 1; i < drmDeniedRecheck; i++ {
+		if got := d.scan(); len(got) != 0 {
+			t.Fatalf("scan %d: got %+v during the backoff", i, got)
+		}
+	}
+	if got := d.scan(); len(got) != 1 {
+		t.Fatalf("after the backoff: got %+v", got)
+	}
+}
+
 // TestDRMSamplerRecheck finds a render node on an fd it had cached as plain,
 // once the cache empties.
 func TestDRMSamplerRecheck(t *testing.T) {

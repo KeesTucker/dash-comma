@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM oven/bun:1.4.5 AS web
+FROM --platform=$BUILDPLATFORM oven/bun:1.5.0 AS web
 WORKDIR /web
 COPY web/package.json web/bun.lock ./
 RUN bun install --frozen-lockfile
@@ -6,7 +6,7 @@ COPY web/ ./
 RUN bun run build
 
 # cgo for NVML, which is loaded at runtime only where an NVIDIA driver is.
-FROM golang:1.27.4-trixie AS build
+FROM golang:1.27.5-trixie AS build
 ARG VERSION=0.0.0-dev
 ARG BUILDHASH=""
 WORKDIR /src

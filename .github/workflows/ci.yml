@@ -45,7 +45,7 @@ jobs:
       # golangci-lint runs gosec too; this run puts its findings in the
       # Security tab.
       - name: gosec
-        uses: securego/gosec@v2.30.0
+        uses: securego/gosec@v2.31.0
         with:
           args: -no-fail -fmt sarif -out gosec.sarif ./...
 
@@ -67,7 +67,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.5
+          bun-version: 1.5.0
 
       - name: Install
         run: bun install --frozen-lockfile

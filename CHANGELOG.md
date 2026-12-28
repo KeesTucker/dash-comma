@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.2](https://github.com/KeesTucker/dash-comma/compare/v1.4.1...v1.4.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* bump go to 1.27.5 for net/http vulns ([#32](https://github.com/KeesTucker/dash-comma/issues/32)) ([5f9e4e9](https://github.com/KeesTucker/dash-comma/commit/5f9e4e95de9671ef2980c917df4393d163e9875a))
+* **deps:** update dependency motion to v15 ([#31](https://github.com/KeesTucker/dash-comma/issues/31)) ([2612925](https://github.com/KeesTucker/dash-comma/commit/261292579f8fa3937c421bd9293a1d687b544eda))
+* **deps:** update module golang.org/x/sys to v0.51.0 ([#30](https://github.com/KeesTucker/dash-comma/issues/30)) ([806355d](https://github.com/KeesTucker/dash-comma/commit/806355d925e806fd768fed9e6d3d5bc18acc3509))
+
 ## [1.4.1](https://github.com/KeesTucker/dash-comma/compare/v1.4.0...v1.4.1) (2026-12-06)
 
 

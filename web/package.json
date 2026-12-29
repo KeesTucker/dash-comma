@@ -9,7 +9,7 @@
     "build": "bun run check && vite build && touch dist/.gitkeep"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^6.0.0",
     "@phosphor-icons/react": "^2.1.10",
     "class-variance-authority": "^0.7.1",
     "motion": "^15.0.0",

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.3](https://github.com/KeesTucker/dash-comma/compare/v1.4.2...v1.4.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @fontsource/jetbrains-mono to v6 ([#37](https://github.com/KeesTucker/dash-comma/issues/37)) ([24adee8](https://github.com/KeesTucker/dash-comma/commit/24adee85b841cd5ec7d93788047b75ef42e808c5))
+
 ## [1.4.2](https://github.com/KeesTucker/dash-comma/compare/v1.4.1...v1.4.2) (2026-12-27)
 
 
